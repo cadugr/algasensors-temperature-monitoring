@@ -1,6 +1,7 @@
 package com.anonymous.algasensors.temperature.monitoring.infrastructure.rabbitmq;
 
 import com.anonymous.algasensors.temperature.monitoring.api.model.TemperatureLogData;
+import com.anonymous.algasensors.temperature.monitoring.domain.service.SensorAlertService;
 import com.anonymous.algasensors.temperature.monitoring.domain.service.TemperatureMonitoringService;
 import lombok.RequiredArgsConstructor;
 import lombok.SneakyThrows;
@@ -20,6 +21,7 @@ import static com.anonymous.algasensors.temperature.monitoring.infrastructure.ra
 public class RabbitMQListener {
 
     private final TemperatureMonitoringService temperatureMonitoringService;
+    private final SensorAlertService sensorAlertService;
 
     @RabbitListener(queues = QUEUE_PROCESS_TEMPERATURE, concurrency = "2-3") //min of two threads and max of tree.
     @SneakyThrows
@@ -31,7 +33,7 @@ public class RabbitMQListener {
     @RabbitListener(queues = QUEUE_ALERTING, concurrency = "2-3") //min of two threads and max of tree.
     @SneakyThrows
     public void handleAlerting(@Payload TemperatureLogData temperatureLogData) {
-        log.info("Alerting: SensorId {} Temp {}", temperatureLogData.getSensorId(), temperatureLogData.getValue());
+        sensorAlertService.handleAlert(temperatureLogData);
         Thread.sleep(Duration.ofSeconds(5));
     }
 }
