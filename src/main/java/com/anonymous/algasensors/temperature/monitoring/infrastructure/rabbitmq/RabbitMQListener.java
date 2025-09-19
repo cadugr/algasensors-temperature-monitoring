@@ -27,7 +27,7 @@ public class RabbitMQListener {
     @SneakyThrows
     public void handleProcessTemperature(@Payload TemperatureLogData temperatureLogData) {
         temperatureMonitoringService.processTemperatureReading(temperatureLogData);
-        Thread.sleep(Duration.ofSeconds(5));
+       // Thread.sleep(Duration.ofSeconds(5));
     }
 
     @RabbitListener(queues = QUEUE_ALERTING, concurrency = "2-3") //min of two threads and max of tree.

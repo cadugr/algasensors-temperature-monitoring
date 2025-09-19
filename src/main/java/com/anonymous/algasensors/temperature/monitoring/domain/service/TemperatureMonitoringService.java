@@ -24,7 +24,11 @@ public class TemperatureMonitoringService {
 
     @Transactional
     public void processTemperatureReading(TemperatureLogData temperatureLogData) {
-
+        log.info("processTemperatureReading");
+        //forcing error to check about retries:
+        if(temperatureLogData.getValue().equals(10.5)) {
+            throw new RuntimeException("Test error");
+        }
         sensorMonitoringRepository.findById(new SensorId(temperatureLogData.getSensorId()))
                 .ifPresentOrElse(
                         sensor -> handleSensorMonitoring(temperatureLogData, sensor),

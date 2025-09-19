@@ -25,3 +25,9 @@ spring:
     listener:
       simple:
         prefetch: 4
+        retry:
+          enabled: true
+          initial-interval: 10s #interval between one retry and another.
+          max-interval: 20s
+          multiplier: 2 #for each retry we will double the initial time and maintain a maximum of 30s between each retry
+          max-attempts: 3 #maximum os retries
